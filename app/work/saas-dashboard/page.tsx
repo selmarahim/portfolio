@@ -4,8 +4,11 @@ import BrowserFrame from "@/components/work/browser-frame";
 import DashboardMockup from "@/components/work/mockups/dashboard-mockup";
 import Section from "@/components/work/section";
 import OverviewCards from "@/components/work/overview-cards";
+import OutcomeBanner from "@/components/work/outcome-banner";
+import WhatIBuilt from "@/components/work/what-i-built";
 import FeatureGrid from "@/components/work/feature-grid";
 import TechPills from "@/components/work/tech-pills";
+import ProjectNav from "@/components/work/project-nav";
 import ProjectCta from "@/components/work/project-cta";
 
 export const metadata: Metadata = {
@@ -56,6 +59,15 @@ const tech = [
   "Recharts",
 ];
 
+const whatIBuilt = [
+  "A Next.js App Router frontend with server components and streaming so data-heavy views still load fast.",
+  "A PostgreSQL schema modeling subscriptions, invoices, and usage events, with materialized views for fast MRR and churn queries.",
+  "A Stripe webhook listener with signature verification and idempotent event processing to keep billing data reliably in sync.",
+  "Recharts-based revenue and cohort visualizations backed by a typed internal API layer.",
+  "Role-based access so finance, product, and support teams each see only the data scoped to them.",
+  "Scheduled jobs that compile and deliver weekly metric digests over email and Slack.",
+];
+
 export default function SaasDashboardPage() {
   return (
     <main className="flex-1">
@@ -75,15 +87,24 @@ export default function SaasDashboardPage() {
           solution="A unified dashboard that ingests billing and product data, computes MRR, churn, and cohort retention automatically, and surfaces it in live, shareable views."
           result="Weekly reporting dropped from hours of manual spreadsheet work to a single glance at a live dashboard."
         />
+        <div className="mt-6">
+          <OutcomeBanner outcome="Weekly reporting time dropped from ~5 hours to under 15 minutes, and churn dips get caught days earlier instead of at month-end close." />
+        </div>
+      </Section>
+
+      <Section eyebrow="What I built" title="The technical work behind the dashboard.">
+        <WhatIBuilt items={whatIBuilt} />
       </Section>
 
       <Section eyebrow="Features" title="Everything a growth team checks daily.">
         <FeatureGrid features={features} />
       </Section>
 
-      <Section eyebrow="Tech stack" title="Built for real-time data at scale." border={false}>
+      <Section eyebrow="Tech stack" title="Built for real-time data at scale.">
         <TechPills tech={tech} />
       </Section>
+
+      <ProjectNav currentSlug="saas-dashboard" />
 
       <ProjectCta />
     </main>

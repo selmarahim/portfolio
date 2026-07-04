@@ -20,7 +20,7 @@ export default function ProjectCta() {
               nativeButton={false}
               className="h-11 rounded-full px-6"
             >
-              Start a project
+              Hire me for a project like this
             </Button>
             <Button
               render={<Link href="/#work" />}

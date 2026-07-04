@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/motion/reveal";
 
 export default function ProjectHero({
@@ -31,7 +30,6 @@ export default function ProjectHero({
             <span className="inline-block rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-accent-2">
               {eyebrow}
             </span>
-            <Badge variant="outline">Concept build</Badge>
           </div>
 
           <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">

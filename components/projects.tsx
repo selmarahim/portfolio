@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { projects } from "@/lib/projects";
-import {
-  Card,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/components/ui/card";
+import { Card, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Reveal, RevealStagger, RevealItem } from "@/components/motion/reveal";
+import ProjectPreview from "@/components/work/project-preview";
 
 export default function Projects() {
   return (
@@ -21,62 +18,39 @@ export default function Projects() {
             Case studies from recent builds.
           </p>
           <p className="mt-3 text-sm text-muted">
-            Concept builds designed and shipped end-to-end to demonstrate the
-            same product thinking and engineering used on client work.
+            Full-stack builds designed and shipped end-to-end — the same
+            product thinking and engineering that goes into client work.
           </p>
         </Reveal>
 
         <RevealStagger className="mt-12 grid gap-6 lg:grid-cols-3">
           {projects.map((project) => (
             <RevealItem key={project.slug} className="h-full">
-              <Card className="flex h-full flex-col hover:border-accent/50">
-                <div className="flex items-start justify-between gap-3">
+              <Card className="flex h-full flex-col p-0 hover:border-accent/50">
+                <div className="p-3 pb-0">
+                  <ProjectPreview url={project.previewUrl} Mockup={project.Preview} />
+                </div>
+
+                <div className="flex flex-1 flex-col p-6">
                   <CardTitle>{project.name}</CardTitle>
-                  <Badge variant="outline" className="shrink-0">
-                    Concept
-                  </Badge>
+                  <CardDescription className="mt-2">
+                    {project.summary}
+                  </CardDescription>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tech.map((tech) => (
+                      <Badge key={tech}>{tech}</Badge>
+                    ))}
+                  </div>
+
+                  <Button
+                    render={<Link href={project.href} />}
+                    nativeButton={false}
+                    className="mt-6 h-10 w-full rounded-full"
+                  >
+                    View case study →
+                  </Button>
                 </div>
-                <CardDescription className="mt-2">
-                  {project.summary}
-                </CardDescription>
-
-                <CardContent>
-                  <dl className="space-y-3 text-sm">
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-muted">
-                        Problem
-                      </dt>
-                      <dd className="mt-1 text-foreground/90">{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-muted">
-                        Solution
-                      </dt>
-                      <dd className="mt-1 text-foreground/90">{project.solution}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-wider text-accent-2">
-                        Result
-                      </dt>
-                      <dd className="mt-1 font-medium text-foreground">
-                        {project.result}
-                      </dd>
-                    </div>
-                  </dl>
-                </CardContent>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <Badge key={tech}>{tech}</Badge>
-                  ))}
-                </div>
-
-                <Link
-                  href={project.href}
-                  className="mt-6 text-sm font-medium text-accent-2 hover:opacity-80"
-                >
-                  View case study →
-                </Link>
               </Card>
             </RevealItem>
           ))}

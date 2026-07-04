@@ -4,8 +4,11 @@ import BrowserFrame from "@/components/work/browser-frame";
 import AutomationMockup from "@/components/work/mockups/automation-mockup";
 import Section from "@/components/work/section";
 import OverviewCards from "@/components/work/overview-cards";
+import OutcomeBanner from "@/components/work/outcome-banner";
+import WhatIBuilt from "@/components/work/what-i-built";
 import FeatureGrid from "@/components/work/feature-grid";
 import TechPills from "@/components/work/tech-pills";
+import ProjectNav from "@/components/work/project-nav";
 import ProjectCta from "@/components/work/project-cta";
 
 export const metadata: Metadata = {
@@ -56,6 +59,15 @@ const tech = [
   "Webhooks",
 ];
 
+const whatIBuilt = [
+  "A drag-and-drop workflow canvas (React with a custom node graph) for chaining triggers, conditions, and actions visually.",
+  "A Node.js execution engine backed by BullMQ and Redis queues, with automatic retries and backoff on failed steps.",
+  "A webhook and cron-based trigger system so workflows react to real events or run on a schedule.",
+  "An integration layer connecting CRMs, spreadsheets, and messaging tools through a common adapter interface.",
+  "Structured run-history logging — inputs, outputs, and timing — for fast debugging and auditability.",
+  "Alerting hooks that page the right person when a workflow fails repeatedly.",
+];
+
 export default function AutomationToolPage() {
   return (
     <main className="flex-1">
@@ -75,15 +87,24 @@ export default function AutomationToolPage() {
           solution="A drag-and-drop workflow builder with triggers, conditions, and actions — plus scheduling, retries, and full run logs — so workflows run themselves reliably."
           result="Automated dozens of hours of manual, error-prone busywork every week across the client's ops team."
         />
+        <div className="mt-6">
+          <OutcomeBanner outcome="Automated roughly 15 hours of manual data entry per week and cut lead response time from hours to minutes." />
+        </div>
+      </Section>
+
+      <Section eyebrow="What I built" title="The technical work behind the automation engine.">
+        <WhatIBuilt items={whatIBuilt} />
       </Section>
 
       <Section eyebrow="Features" title="Everything you need to automate a process end-to-end.">
         <FeatureGrid features={features} />
       </Section>
 
-      <Section eyebrow="Tech stack" title="Reliable execution under the hood." border={false}>
+      <Section eyebrow="Tech stack" title="Reliable execution under the hood.">
         <TechPills tech={tech} />
       </Section>
+
+      <ProjectNav currentSlug="automation-tool" />
 
       <ProjectCta />
     </main>

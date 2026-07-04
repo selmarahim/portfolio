@@ -4,8 +4,11 @@ import BrowserFrame from "@/components/work/browser-frame";
 import AiAssistantMockup from "@/components/work/mockups/ai-assistant-mockup";
 import Section from "@/components/work/section";
 import OverviewCards from "@/components/work/overview-cards";
+import OutcomeBanner from "@/components/work/outcome-banner";
+import WhatIBuilt from "@/components/work/what-i-built";
 import FeatureGrid from "@/components/work/feature-grid";
 import TechPills from "@/components/work/tech-pills";
+import ProjectNav from "@/components/work/project-nav";
 import ProjectCta from "@/components/work/project-cta";
 
 export const metadata: Metadata = {
@@ -55,6 +58,15 @@ const tech = [
   "PostgreSQL",
 ];
 
+const whatIBuilt = [
+  "A rich-text editor with inline AI actions (rewrite, expand, shorten) wired through the Vercel AI SDK.",
+  "Brand-voice presets stored per workspace and injected into prompts so generated copy stays on-tone.",
+  "Streaming responses from the OpenAI API for near-instant inline suggestions instead of a long wait for a full response.",
+  "Version history with diffing so writers can compare AI output against the original draft and revert safely.",
+  "A multi-format export pipeline (Markdown, HTML, CMS) built from a single canonical document model.",
+  "Usage-based rate limiting and logging to keep API costs predictable at scale.",
+];
+
 export default function AiContentAssistantPage() {
   return (
     <main className="flex-1">
@@ -74,15 +86,24 @@ export default function AiContentAssistantPage() {
           solution="An AI assistant built into a live editor with brand-voice presets, one-click rewrite/expand/summarize actions, and multi-format export."
           result="Cut first-draft time dramatically while keeping every piece of content on-brand, without an extra editing pass."
         />
+        <div className="mt-6">
+          <OutcomeBanner outcome="Cut first-draft turnaround by roughly 70% while keeping every piece of content consistently on-brand." />
+        </div>
+      </Section>
+
+      <Section eyebrow="What I built" title="The technical work behind the assistant.">
+        <WhatIBuilt items={whatIBuilt} />
       </Section>
 
       <Section eyebrow="Features" title="An editor that writes alongside your team.">
         <FeatureGrid features={features} />
       </Section>
 
-      <Section eyebrow="Tech stack" title="Powered by production LLM infrastructure." border={false}>
+      <Section eyebrow="Tech stack" title="Powered by production LLM infrastructure.">
         <TechPills tech={tech} />
       </Section>
+
+      <ProjectNav currentSlug="ai-content-assistant" />
 
       <ProjectCta />
     </main>
